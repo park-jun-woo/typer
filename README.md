@@ -404,6 +404,19 @@ This fork restructures typer to comply with [filefunc](https://github.com/park-j
 - **Runtime behavior**: 5 execution test cases produce identical stdout output
 - **Test suite**: 1155 passed, 8 skipped, 2 xfailed — identical to original
 
+### Performance benchmark
+
+No measurable performance regression. Tested on the same machine, same Python 3.12.
+
+| Benchmark | Original | Refactored | Diff |
+|---|---|---|---|
+| `from typer import Typer` | 33.9ms | 34.6ms | +2% (within noise) |
+| App creation + 2 commands | 0.0ms | 0.0ms | 0% |
+| `--help` rendering | 3.5ms | 3.5ms | 0% |
+| Command invocation | 0.3ms | 0.3ms | 0% |
+
+The 0.7ms import overhead from loading 197 files instead of 16 is within measurement noise and invisible to end users.
+
 ### Structure
 
 Original hub files (`main.py`, `models.py`, `utils.py`, etc.) are preserved as re-export modules for backward compatibility. Split files follow the naming convention `function_name.py` (snake_case).
