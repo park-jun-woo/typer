@@ -1,3 +1,5 @@
+> **This is a [filefunc](https://github.com/park-jun-woo/filefunc)-refactored fork of [typer](https://github.com/fastapi/typer).** All 1155 tests pass identically to the original. See [Refactoring Report](#filefunc-refactoring-report) below.
+
 <p align="center">
   <a href="https://typer.tiangolo.com"><img src="https://typer.tiangolo.com/img/logo-margin/logo-margin-vector.svg#only-light" alt="Typer"></a>
 
@@ -365,6 +367,48 @@ There used to be a slimmed-down version of Typer called `typer-slim`, which didn
 However, since version 0.22.0, we have stopped supporting this, and `typer-slim` now simply installs (all of) Typer.
 
 If you want to disable Rich globally, you can set an environmental variable `TYPER_USE_RICH` to `False` or `0`.
+
+---
+
+## filefunc Refactoring Report
+
+This fork restructures typer to comply with [filefunc](https://github.com/park-jun-woo/filefunc) code structure rules — an LLM-native convention that enforces "one file, one concept."
+
+### What changed
+
+| Metric | Original | Refactored |
+|---|---|---|
+| Source files | 16 | 197 |
+| Total lines | 7,374 | 15,825 |
+| filefunc violations | 69 | 0 |
+| pytest passed | 1155 | 1155 |
+| pytest failed | 0 | 0 |
+
+### Rules applied
+
+| Rule | Description | Action taken |
+|---|---|---|
+| F1 | One function per file | Split multi-function files (e.g. `utils.py` → 8 files) |
+| F2 | One class per file | Split multi-class files (e.g. `models.py` → 15 files) |
+| Q1 | Nesting depth max 2 | Extracted nested logic into helper functions |
+| Q4 | Control body PURE max 10 lines | Extracted large loop/if bodies into separate functions |
+| A1/A3 | `# ff:func` and `# ff:what` annotations | Added to all 197 files |
+| I1 | No circular imports | Resolved with lazy imports inside function bodies |
+| N4 | Black formatter compliance | Applied `black` to all files |
+
+### Verification
+
+- **Public API**: All 38 public names identical (`dir(typer)` diff = 0)
+- **Import compatibility**: All 11 standard import paths work (`from typer.models import ...`, etc.)
+- **Code loss**: 0 functions/classes removed. 59 private helpers added (extracted from large functions)
+- **Runtime behavior**: 5 execution test cases produce identical stdout output
+- **Test suite**: 1155 passed, 8 skipped, 2 xfailed — identical to original
+
+### Structure
+
+Original hub files (`main.py`, `models.py`, `utils.py`, etc.) are preserved as re-export modules for backward compatibility. Split files follow the naming convention `function_name.py` (snake_case).
+
+Circular imports caused by file splitting (e.g. `get_command → get_group → typer_app → get_command`) were resolved by moving the cyclic import inside the function body (lazy import pattern).
 
 ## License
 
