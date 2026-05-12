@@ -1,0 +1,27 @@
+required:
+  feature:
+    core: "core typer framework — app, command, parameter handling"
+    cli: "CLI execution, click integration, command resolution"
+    completion: "shell auto-completion support"
+    models: "data models — TyperInfo, ParamMeta, options, arguments"
+    rich: "rich terminal output — help formatting, error display"
+    testing: "test utilities — CliRunner wrapper"
+    utils: "general utilities — type resolution, default handling"
+    typing: "type annotation utilities"
+    colors: "terminal color support"
+  type:
+    command: "CLI command entrypoint"
+    model: "data structure / class"
+    parser: "parsing logic"
+    formatter: "output formatter"
+    util: "general utility function"
+    handler: "event/request handler"
+    runner: "test runner"
+    resolver: "type/parameter resolver"
+
+optional:
+  pattern:
+    error-collection: "collect errors for batch reporting"
+  level:
+    error: ""
+    warning: ""
