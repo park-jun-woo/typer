@@ -2,7 +2,7 @@
   <a href="https://typer.tiangolo.com"><img src="https://typer.tiangolo.com/img/logo-margin/logo-margin-vector.svg" alt="Typer"></a>
 </p>
 <p align="center">
-    <em>Typer, build great CLIs. Easy to code. Based on Python type hints.</em>
+    <em>Python 타입 힌트로 CLI를 쉽게 만드는 Typer</em>
 </p>
 <p align="center">
 <a href="https://github.com/fastapi/typer/actions?query=workflow%3ATest+event%3Apush+branch%3Amaster" target="_blank">
@@ -20,38 +20,38 @@
 
 ---
 
-**Documentation**: <a href="https://typer.tiangolo.com" target="_blank">https://typer.tiangolo.com/tutorial/typer-command/</a>
+**문서**: <a href="https://typer.tiangolo.com" target="_blank">https://typer.tiangolo.com/tutorial/typer-command/</a>
 
-**Source Code**: <a href="https://github.com/fastapi/typer" target="_blank">https://github.com/fastapi/typer</a>
+**소스 코드**: <a href="https://github.com/fastapi/typer" target="_blank">https://github.com/fastapi/typer</a>
 
 ---
 
-Typer is a library for building <abbr title="command line interface, programs executed from a terminal">CLI</abbr> applications that users will **love using** and developers will **love creating**. Based on Python type hints.
+Typer는 Python 타입 힌트를 이용해 만들기 쉽고 사용하기 편리한 명령줄 프로그램을 작성하는 라이브러리입니다.
 
-It's also a command line tool to run scripts, automatically converting them to CLI applications.
+스크립트를 자동으로 CLI로 변환해 실행하는 도구도 제공합니다.
 
 ## Typer CLI
 
-⚠️ Do not install this package. ⚠️
+⚠️ 이 패키지를 설치하지 마세요. ⚠️
 
-This package, `typer-cli`, does nothing other than depend on `typer`.
+`typer-cli`는 `typer`를 의존성으로 지정하는 역할만 합니다.
 
-All the functionality has been integrated into `typer`.
+모든 기능을 `typer`에 통합했습니다.
 
-The only reason this package exists is as a migration path for old projects that used to depend on `typer-cli`, so that they can get the latest version of `typer`.
+기존 `typer-cli` 의존 프로젝트를 최신 `typer`로 이전할 수 있게 남겨 둔 패키지입니다.
 
-You **should not** install this package.
+이 패키지를 **설치하지 마세요.**
 
-Install instead:
+다음 명령으로 설치하세요.
 
 ```bash
 pip install typer
 ```
 
-That includes the `typer` command.
+여기에는 `typer` 명령이 포함됩니다.
 
-This package is deprecated and will stop receiving any updates and published versions.
+이 패키지는 지원 종료 대상으로 앞으로 업데이트와 새 버전 배포가 중단됩니다.
 
-## License
+## 라이선스
 
-This project is licensed under the terms of the MIT license.
+MIT 라이선스가 적용됩니다.

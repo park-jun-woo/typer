@@ -1,11 +1,11 @@
-> **This is a [filefunc](https://github.com/park-jun-woo/filefunc)-refactored fork of [typer](https://github.com/fastapi/typer).** All 1155 tests pass identically to the original. See [Refactoring Report](#filefunc-refactoring-report) below.
+> **[filefunc](https://github.com/park-jun-woo/filefunc)으로 [typer](https://github.com/fastapi/typer)를 리팩터링한 포크입니다.** 원본과 동일하게 테스트 1,155개를 통과했습니다. [리팩터링 보고서](#filefunc-리팩터링-보고서)를 참고하세요.
 
 <p align="center">
   <a href="https://typer.tiangolo.com"><img src="https://typer.tiangolo.com/img/logo-margin/logo-margin-vector.svg#only-light" alt="Typer"></a>
 
 </p>
 <p align="center">
-    <em>Typer, build great CLIs. Easy to code. Based on Python type hints.</em>
+    <em>Python 타입 힌트로 CLI를 쉽게 만드는 Typer</em>
 </p>
 <p align="center">
 <a href="https://github.com/fastapi/typer/actions?query=workflow%3ATest+event%3Apush+branch%3Amaster" target="_blank">
@@ -23,32 +23,32 @@
 
 ---
 
-**Documentation**: <a href="https://typer.tiangolo.com" target="_blank">https://typer.tiangolo.com</a>
+**문서**: <a href="https://typer.tiangolo.com" target="_blank">https://typer.tiangolo.com</a>
 
-**Source Code**: <a href="https://github.com/fastapi/typer" target="_blank">https://github.com/fastapi/typer</a>
+**소스 코드**: <a href="https://github.com/fastapi/typer" target="_blank">https://github.com/fastapi/typer</a>
 
 ---
 
-Typer is a library for building <abbr title="command line interface, programs executed from a terminal">CLI</abbr> applications that users will **love using** and developers will **love creating**. Based on Python type hints.
+Typer는 Python 타입 힌트로 만들기 쉽고 사용하기 편리한 <abbr title="터미널에서 실행하는 명령줄 인터페이스">CLI</abbr> 프로그램을 작성하는 라이브러리입니다.
 
-It's also a command line tool to run scripts, automatically converting them to CLI applications.
+스크립트를 자동으로 CLI로 변환해 실행하는 도구도 제공합니다.
 
-The key features are:
+주요 기능은 다음과 같습니다.
 
-* **Intuitive to write**: Great editor support. <abbr title="also known as auto-complete, autocompletion, IntelliSense">Completion</abbr> everywhere. Less time debugging. Designed to be easy to use and learn. Less time reading docs.
-* **Easy to use**: It's easy to use for the final users. Automatic help, and automatic completion for all shells.
-* **Short**: Minimize code duplication. Multiple features from each parameter declaration. Fewer bugs.
-* **Start simple**: The simplest example adds only 2 lines of code to your app: **1 import, 1 function call**.
-* **Grow large**: Grow in complexity as much as you want, create arbitrarily complex trees of commands and groups of subcommands, with options and arguments.
-* **Run scripts**: Typer includes a `typer` command/program that you can use to run scripts, automatically converting them to CLIs, even if they don't use Typer internally.
+* **직관적인 작성** 편집기 자동 완성으로 디버깅과 문서 확인에 드는 시간을 줄입니다.
+* **편리한 사용** 도움말과 셸 자동 완성을 제공합니다.
+* **간결한 코드** 매개변수 선언 하나를 여러 기능에 활용해 중복 코드와 오류를 줄입니다.
+* **간단한 시작** 가져오기와 함수 호출 한 줄씩만 추가해도 됩니다.
+* **확장성** 옵션과 인수를 조합하고 복잡한 하위 명령 그룹을 구성할 수 있습니다.
+* **스크립트 실행** 내부에서 Typer를 사용하지 않은 스크립트도 `typer` 명령으로 CLI처럼 실행합니다.
 
-## FastAPI of CLIs
+## CLI를 위한 FastAPI
 
-**Typer** is <a href="https://fastapi.tiangolo.com" class="external-link" target="_blank">FastAPI</a>'s little sibling, it's the FastAPI of CLIs.
+**Typer**는 <a href="https://fastapi.tiangolo.com" class="external-link" target="_blank">FastAPI</a>의 동생 격으로 CLI를 위한 FastAPI입니다.
 
-## Installation
+## 설치
 
-Create and activate a <a href="https://typer.tiangolo.com/virtual-environments/" class="external-link" target="_blank">virtual environment</a> and then install **Typer**:
+<a href="https://typer.tiangolo.com/virtual-environments/" class="external-link" target="_blank">가상 환경</a>을 생성하고 활성화한 뒤 **Typer**를 설치하세요.
 
 <div class="termy">
 
@@ -60,22 +60,22 @@ Successfully installed typer rich shellingham
 
 </div>
 
-## Example
+## 예제
 
-### The absolute minimum
+### 최소 구성
 
-* Create a file `main.py` with:
+* `main.py` 파일을 다음과 같이 작성하세요.
 
 ```Python
 def main(name: str):
     print(f"Hello {name}")
 ```
 
-This script doesn't even use Typer internally. But you can use the `typer` command to run it as a CLI application.
+이 스크립트 안에서 Typer를 사용하지 않아도 `typer` 명령으로 CLI처럼 실행할 수 있습니다.
 
-### Run it
+### 실행
 
-Run your application with the `typer` command:
+`typer` 명령으로 실행합니다.
 
 <div class="termy">
 
@@ -115,13 +115,13 @@ Hello Camila
 
 </div>
 
-This is the simplest use case, not even using Typer internally, but it can already be quite useful for simple scripts.
+간단한 스크립트라면 이 정도로도 충분히 유용합니다.
 
-**Note**: auto-completion works when you create a Python package and run it with `--install-completion` or when you use the `typer` command.
+**참고** Python 패키지를 만들어 `--install-completion`으로 실행하거나 `typer` 명령을 사용하면 자동 완성이 작동합니다.
 
-## Use Typer in your code
+## 코드에서 Typer 사용하기
 
-Now let's start using Typer in your own code, update `main.py` with:
+`main.py`를 다음과 같이 수정합니다.
 
 ```Python
 import typer
@@ -135,7 +135,7 @@ if __name__ == "__main__":
     typer.run(main)
 ```
 
-Now you could run it with Python directly:
+이제 Python으로 직접 실행할 수 있습니다.
 
 <div class="termy">
 
@@ -173,19 +173,19 @@ Hello Camila
 
 </div>
 
-**Note**: you can also call this same script with the `typer` command, but you don't need to.
+**참고** 같은 스크립트를 `typer`로 실행해도 됩니다.
 
-## Example upgrade
+## 예제 확장
 
-This was the simplest example possible.
+지금까지는 가장 간단한 예제였습니다.
 
-Now let's see one a bit more complex.
+조금 더 복잡한 사례를 살펴보겠습니다.
 
-### An example with two subcommands
+### 하위 명령 두 개 만들기
 
-Modify the file `main.py`.
+`main.py`를 수정합니다.
 
-Create a `typer.Typer()` app, and create two subcommands with their parameters.
+`typer.Typer()` 앱을 만들고 매개변수가 있는 하위 명령 두 개를 추가합니다.
 
 ```Python hl_lines="3  6  11  20"
 import typer
@@ -210,16 +210,16 @@ if __name__ == "__main__":
     app()
 ```
 
-And that will:
+위 코드는 다음과 같이 동작합니다.
 
-* Explicitly create a `typer.Typer` app.
-    * The previous `typer.run` actually creates one implicitly for you.
-* Add two subcommands with `@app.command()`.
-* Execute the `app()` itself, as if it was a function (instead of `typer.run`).
+* `typer.Typer` 앱을 직접 만듭니다.
+    * 앞의 `typer.run`에서는 내부에서 자동으로 만들었습니다.
+* `@app.command()`로 하위 명령 두 개를 추가합니다.
+* `typer.run` 대신 `app()`을 함수처럼 실행합니다.
 
-### Run the upgraded example
+### 확장한 예제 실행
 
-Check the new help:
+새 도움말을 확인합니다.
 
 <div class="termy">
 
@@ -252,7 +252,7 @@ $ python main.py --help
 
 </div>
 
-Now check the help for the `hello` command:
+`hello`의 도움말을 확인합니다.
 
 <div class="termy">
 
@@ -271,7 +271,7 @@ $ python main.py hello --help
 
 </div>
 
-And now check the help for the `goodbye` command:
+`goodbye`의 도움말을 확인합니다.
 
 <div class="termy">
 
@@ -294,7 +294,7 @@ $ python main.py goodbye --help
 
 </div>
 
-Now you can try out the new command line application:
+새 명령줄 프로그램을 실행해 보세요.
 
 <div class="termy">
 
@@ -320,109 +320,109 @@ Goodbye Ms. Camila. Have a good day.
 
 </div>
 
-**Note**: If your app only has one command, by default the command name is **omitted** in usage: `python main.py Camila`. However, when there are multiple commands, you must **explicitly include the command name**: `python main.py hello Camila`. See [One or Multiple Commands](https://typer.tiangolo.com/tutorial/commands/one-or-multiple/) for more details.
+**참고** 명령이 하나이면 기본적으로 `python main.py Camila`처럼 명령 이름을 생략합니다. 여러 개이면 `python main.py hello Camila`처럼 이름을 명시해야 합니다. [단일 명령과 여러 명령](https://typer.tiangolo.com/tutorial/commands/one-or-multiple/)을 참고하세요.
 
-### Recap
+### 정리
 
-In summary, you declare **once** the types of parameters (*CLI arguments* and *CLI options*) as function parameters.
+CLI 인수와 옵션의 타입을 함수 매개변수로 **한 번만** 선언합니다.
 
-You do that with standard modern Python types.
+최신 Python의 표준 타입을 사용하면 됩니다.
 
-You don't have to learn a new syntax, the methods or classes of a specific library, etc.
+새로운 문법이나 특정 라이브러리의 메서드와 클래스를 따로 배울 필요가 없습니다.
 
-Just standard **Python**.
+표준 **Python**으로 충분합니다.
 
-For example, for an `int`:
+`int`를 선언하는 예입니다.
 
 ```Python
 total: int
 ```
 
-or for a `bool` flag:
+`bool` 플래그도 마찬가지입니다.
 
 ```Python
 force: bool
 ```
 
-And similarly for **files**, **paths**, **enums** (choices), etc. And there are tools to create **groups of subcommands**, add metadata, extra **validation**, etc.
+파일, 경로, 열거형(선택지)도 같은 방식으로 선언합니다. 하위 명령 그룹과 메타데이터, 추가 검증 기능도 제공합니다.
 
-**You get**: great editor support, including **completion** and **type checks** everywhere.
+**개발자**는 편집기에서 자동 완성과 타입 검사를 사용할 수 있습니다.
 
-**Your users get**: automatic **`--help`**, **auto-completion** in their terminal (Bash, Zsh, Fish, PowerShell) when they install your package or when using the `typer` command.
+**사용자**는 패키지를 설치하거나 `typer` 명령을 사용할 때 `--help`와 터미널 자동 완성(Bash, Zsh, Fish, PowerShell)을 이용할 수 있습니다.
 
-For a more complete example including more features, see the <a href="https://typer.tiangolo.com/tutorial/">Tutorial - User Guide</a>.
+더 많은 예제는 <a href="https://typer.tiangolo.com/tutorial/">사용자 안내서</a>를 참고하세요.
 
-## Dependencies
+## 의존성
 
-**Typer** stands on the shoulders of giants. It has three required dependencies:
+**Typer**의 필수 의존성은 세 가지입니다.
 
-* <a href="https://click.palletsprojects.com/" class="external-link" target="_blank">Click</a>: a popular tool for building CLIs in Python. Typer is based on it.
-* <a href="https://rich.readthedocs.io/en/stable/index.html" class="external-link" target="_blank"><code>rich</code></a>: to show nicely formatted errors automatically.
-* <a href="https://github.com/sarugaku/shellingham" class="external-link" target="_blank"><code>shellingham</code></a>: to automatically detect the current shell when installing completion.
+* <a href="https://click.palletsprojects.com/" class="external-link" target="_blank">Click</a>은 Typer의 기반인 Python CLI 개발 도구입니다.
+* <a href="https://rich.readthedocs.io/en/stable/index.html" class="external-link" target="_blank"><code>rich</code></a>는 오류를 읽기 좋은 형식으로 표시합니다.
+* <a href="https://github.com/sarugaku/shellingham" class="external-link" target="_blank"><code>shellingham</code></a>은 자동 완성 설치 시 현재 셸을 감지합니다.
 
 ### `typer-slim`
 
-There used to be a slimmed-down version of Typer called `typer-slim`, which didn't include the dependencies `rich` and `shellingham`, nor the `typer` command.
+`typer-slim`은 과거에 `rich`, `shellingham`, `typer` 명령을 제외한 경량 버전이었습니다.
 
-However, since version 0.22.0, we have stopped supporting this, and `typer-slim` now simply installs (all of) Typer.
+0.22.0부터 경량판 지원을 중단해 `typer-slim`도 Typer 전체를 설치합니다.
 
-If you want to disable Rich globally, you can set an environmental variable `TYPER_USE_RICH` to `False` or `0`.
+Rich를 전역에서 끄려면 환경 변수 `TYPER_USE_RICH`를 `False` 또는 `0`으로 설정하세요.
 
 ---
 
-## filefunc Refactoring Report
+## filefunc 리팩터링 보고서
 
-This fork restructures typer to comply with [filefunc](https://github.com/park-jun-woo/filefunc) code structure rules — an LLM-native convention that enforces "one file, one concept."
+이 포크는 LLM을 위한 “한 파일에 한 개념” 원칙을 강제하는 [filefunc](https://github.com/park-jun-woo/filefunc)에 맞춰 typer를 재구성합니다.
 
-### What changed
+### 변경 사항
 
-| Metric | Original | Refactored |
+| 지표 | 원본 | 변경 후 |
 |---|---|---|
-| Source files | 16 | 197 |
-| Total lines | 7,374 | 15,825 |
-| filefunc violations | 69 | 0 |
-| pytest passed | 1155 | 1155 |
-| pytest failed | 0 | 0 |
+| 소스 파일 | 16 | 197 |
+| 전체 행 | 7,374 | 15,825 |
+| filefunc 위반 | 69 | 0 |
+| pytest 통과 | 1155 | 1155 |
+| pytest 실패 | 0 | 0 |
 
-### Rules applied
+### 적용 규칙
 
-| Rule | Description | Action taken |
+| 규칙 | 설명 | 조치 |
 |---|---|---|
-| F1 | One function per file | Split multi-function files (e.g. `utils.py` → 8 files) |
-| F2 | One class per file | Split multi-class files (e.g. `models.py` → 15 files) |
-| Q1 | Nesting depth max 2 | Extracted nested logic into helper functions |
-| Q4 | Control body PURE max 10 lines | Extracted large loop/if bodies into separate functions |
-| A1/A3 | `# ff:func` and `# ff:what` annotations | Added to all 197 files |
-| I1 | No circular imports | Resolved with lazy imports inside function bodies |
-| N4 | Black formatter compliance | Applied `black` to all files |
+| F1 | 파일당 함수 하나 | 함수별 파일 분리(`utils.py` → 8개) |
+| F2 | 파일당 클래스 하나 | 클래스별 파일 분리(`models.py` → 15개) |
+| Q1 | 중첩 깊이 최대 2 | 중첩 로직을 보조 함수로 추출 |
+| Q4 | 제어문 본문 PURE 최대 10행 | 긴 반복문과 조건문 본문을 별도 함수로 추출 |
+| A1/A3 | `# ff:func`와 `# ff:what` 주석 | 197개 파일에 추가 |
+| I1 | 순환 임포트 금지 | 함수 본문에서 지연 임포트 |
+| N4 | Black 준수 | 모든 파일에 `black` 적용 |
 
-### Verification
+### 검증
 
-- **Public API**: All 38 public names identical (`dir(typer)` diff = 0)
-- **Import compatibility**: All 11 standard import paths work (`from typer.models import ...`, etc.)
-- **Code loss**: 0 functions/classes removed. 59 private helpers added (extracted from large functions)
-- **Runtime behavior**: 5 execution test cases produce identical stdout output
-- **Test suite**: 1155 passed, 8 skipped, 2 xfailed — identical to original
+- **공개 API** 공개 이름 38개 동일(`dir(typer)` 차이 0건)
+- **호환성** `from typer.models import ...` 등 기존 임포트 경로 11개 유지
+- **코드 보존** 삭제한 함수와 클래스 0개. 긴 함수에서 내부 보조 함수 59개 추출
+- **실행 결과** 실행 테스트 5건의 표준 출력 동일
+- **테스트** 1,155개 통과, 8개 건너뜀, 2개 예상된 실패로 원본과 동일
 
-### Performance benchmark
+### 성능 측정
 
-No measurable performance regression. Tested on the same machine, same Python 3.12.
+같은 컴퓨터와 Python 3.12 환경에서 측정 가능한 성능 저하는 없었습니다.
 
-| Benchmark | Original | Refactored | Diff |
+| 측정 항목 | 원본 | 변경 후 | 차이 |
 |---|---|---|---|
-| `from typer import Typer` | 33.9ms | 34.6ms | +2% (within noise) |
-| App creation + 2 commands | 0.0ms | 0.0ms | 0% |
-| `--help` rendering | 3.5ms | 3.5ms | 0% |
-| Command invocation | 0.3ms | 0.3ms | 0% |
+| `from typer import Typer` | 33.9ms | 34.6ms | +2%(오차 범위 내) |
+| 앱과 명령 2개 생성 | 0.0ms | 0.0ms | 0% |
+| `--help` 표시 | 3.5ms | 3.5ms | 0% |
+| 명령 호출 | 0.3ms | 0.3ms | 0% |
 
-The 0.7ms import overhead from loading 197 files instead of 16 is within measurement noise and invisible to end users.
+로드할 파일이 16개에서 197개로 늘며 추가된 0.7ms는 측정 오차 범위에 있습니다.
 
-### Structure
+### 구조
 
-Original hub files (`main.py`, `models.py`, `utils.py`, etc.) are preserved as re-export modules for backward compatibility. Split files follow the naming convention `function_name.py` (snake_case).
+하위 호환을 위해 `main.py`, `models.py`, `utils.py` 등 기존 파일에서 다시 내보냅니다. 분리된 파일은 `function_name.py`(snake_case) 형식을 따릅니다.
 
-Circular imports caused by file splitting (e.g. `get_command → get_group → typer_app → get_command`) were resolved by moving the cyclic import inside the function body (lazy import pattern).
+`get_command → get_group → typer_app → get_command` 같은 순환 임포트는 해당 임포트를 함수 본문으로 옮겨 지연 실행하도록 해결했습니다.
 
-## License
+## 라이선스
 
-This project is licensed under the terms of the MIT license.
+이 프로젝트에는 MIT 라이선스가 적용됩니다.
