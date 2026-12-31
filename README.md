@@ -426,3 +426,7 @@ Rich를 전역에서 끄려면 환경 변수 `TYPER_USE_RICH`를 `False` 또는 
 ## 라이선스
 
 이 프로젝트에는 MIT 라이선스가 적용됩니다.
+
+## License scope
+
+Only new copyrightable contributions by park-jun-woo to this fork, to the extent separable from upstream work, are covered by [MITNC-1.1](LICENSE-MITNC). The upstream project retains its [MIT license](LICENSE). Earlier grants remain in effect.
